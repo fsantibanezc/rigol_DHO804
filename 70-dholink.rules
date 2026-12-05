@@ -1,0 +1,2 @@
+# Rigol instruments on USB (the kernel's usbtmc driver): access for the logged-in user.
+SUBSYSTEM=="usbmisc", KERNEL=="usbtmc[0-9]*", ATTRS{idVendor}=="1ab1", TAG+="uaccess"
