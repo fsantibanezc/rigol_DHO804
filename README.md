@@ -4,6 +4,8 @@ A Linux desktop client for a Rigol DHO800/DHO900 oscilloscope (written for the D
 It shows the live traces with their controls, mirrors the instrument's screen, and saves screenshots and
 full-memory CSV files. It is the Rigol counterpart of ScopeLink (`../../ZOYI_APP/ScopeLink/desktop`).
 
+![The live view on a DHO804, over USB](docs/scope.png)
+
 ## Run
 
 With [uv](https://docs.astral.sh/uv/), from this folder (the locked PySide6 needs glibc 2.34 or later on
@@ -38,6 +40,14 @@ remembered). Over LAN, **Mirror** also offers the instrument's own web control p
 - **Save CSV** saves every sample in memory: `time_s,ch1_V,...`, with time 0 at the trigger and volts at the
   probe tip. The memory can only be read stopped: a running instrument is stopped for the read, which keeps
   the acquisition on screen, and runs again after.
+
+| Mirror: the instrument's own screen (DHO804) | Three channels on (the simulated instrument) |
+| --- | --- |
+| ![Mirror](docs/mirror.png) | ![Three channels](docs/channels.png) |
+
+With nothing connected, it searches USB and offers LAN:
+
+![The connection page](docs/connect.png)
 
 Files go to `~/DHOLink` (change it with `--folder`), named by date and time.
 
